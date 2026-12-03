@@ -68,8 +68,10 @@ export default function MusicControls({ theme }) {
                 <Text style={[styles.summaryText, { color: theme.musicHeading }]}>♫ Muzică</Text>
             </Pressable>
             <Modal visible={open} transparent animationType="fade" onRequestClose={() => setOpen(false)}>
-                <Pressable style={styles.backdrop} onPress={() => setOpen(false)}>
-                    <Pressable style={styles.panel} onPress={() => {}}>
+                <View style={styles.backdrop}>
+                    {/* Fundalul este un strat separat, ca să nu preia gesturile din panou (ex. cursorul de volum). */}
+                    <Pressable style={StyleSheet.absoluteFill} onPress={() => setOpen(false)} accessibilityLabel="Închide muzica" />
+                    <View style={styles.panel}>
                         <Text style={styles.panelHeading}>♫ Muzică</Text>
                         <Choice title={isPlaying ? 'Oprește muzica' : 'Pornește muzica'} selected={isPlaying} onPress={toggleMusic} />
                         <Text style={styles.label}>Coloană sonoră</Text>
@@ -95,8 +97,8 @@ export default function MusicControls({ theme }) {
                         <Text style={styles.status} accessibilityLiveRegion="polite">{status}</Text>
                         <Choice title={sfxEnabled ? 'Efecte sonore: pornite' : 'Efecte sonore: oprite'} selected={sfxEnabled} onPress={toggleSfx} />
                         <Choice title="Închide" onPress={() => setOpen(false)} />
-                    </Pressable>
-                </Pressable>
+                    </View>
+                </View>
             </Modal>
         </>
     );
