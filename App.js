@@ -24,8 +24,10 @@ function Game() {
         return (
             <View style={[styles.fill, styles.menu]}>
                 <StatusBar style="light" />
-                <MainMenu onStart={game.start} />
-                <Footer color="rgba(255, 255, 255, 0.72)" />
+                <SafeAreaView style={styles.fill}>
+                    <MainMenu onStart={game.start} />
+                    <Footer color="rgba(255, 255, 255, 0.72)" />
+                </SafeAreaView>
             </View>
         );
     }

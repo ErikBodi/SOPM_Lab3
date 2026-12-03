@@ -28,3 +28,4 @@ export const avatars = {
 };
 
 export const menuArt = require('../../assets/images/interface.jpg');
+export const menuArtMobile = require('../../assets/images/interface-mobile.png');
